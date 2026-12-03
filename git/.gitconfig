@@ -14,12 +14,6 @@
 [fetch]
 	prune = true
 
-[merge]
-	conflictStyle = zdiff3
-
-[diff]
-	algorithm = histogram
-
 # Optional settings for this machine (for example core.editor).
 [include]
 	path = ~/.gitconfig.local
