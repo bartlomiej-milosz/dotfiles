@@ -9,12 +9,16 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - name: Install check dependencies
+        run: brew install python stow ruff ty
+      - name: Check Python formatting and lint
         run: |
-          sudo apt-get update
-          sudo apt-get install -y zsh stow shellcheck
-      - name: Check syntax, shell behavior and Stow
-        run: ./scripts/check.sh
+          ruff format --check .
+          ruff check .
+      - name: Check Python types
+        run: ty check
+      - name: Check shell behavior and Stow integration
+        run: python3 -m unittest discover -s tests -v
