@@ -1,0 +1,118 @@
+{
+  "terminal": {
+    "scrollbar": {
+      "show": "auto",
+    },
+  },
+  "soft_wrap": "none",
+  "project_panel": {
+    "dock": "left",
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": false,
+    },
+    "diff_base": "head",
+  },
+  "agent": {
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "dock": "right",
+    "flexible": true,
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "relative_line_numbers": "enabled",
+  "mouse_wheel_zoom": true,
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 300,
+  },
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000,
+    },
+  },
+  "buffer_font_family": "JetBrains Mono",
+  "accessible_mode": false,
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "vim_mode": true,
+  "agent_servers": {
+    "codex-acp": {
+      "default_config_options": {
+        "collaboration_mode": "plan",
+        "reasoning_effort": "high",
+        "model": "gpt-6.2-sol",
+      },
+      "type": "registry",
+    },
+  },
+  "base_keymap": "Zed",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "macOS Classic Light",
+    "dark": "macOS Classic Dark",
+  },
+  "tab_size": 2,
+  "languages": {
+    "Shell Script": {
+      "hard_tabs": false,
+      "format_on_save": "on",
+      "formatter": {
+        "external": {
+          "command": "shfmt",
+          "arguments": [
+            "--filename",
+            "{buffer_path}",
+            "--indent",
+            "2",
+            "--case-indent",
+          ],
+        },
+      },
+    },
+    "Java": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": {
+          "command": "google-java-format",
+          "arguments": ["--skip-reflowing-long-strings", "-"],
+        },
+      },
+    },
+    "SQL": {
+      "format_on_save": "off",
+      "formatter": {
+        "external": {
+          "command": "sql-formatter",
+          "arguments": ["--language", "plsql"],
+        },
+      },
+    },
+  },
+  "lsp": {
+    "jdtls": {
+      "initialization_options": {
+        "settings": {
+          "java": {
+            "configuration": {
+              "updateBuildConfiguration": "automatic",
+            },
+          },
+        },
+      },
+    },
+  },
+}

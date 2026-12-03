@@ -96,16 +96,26 @@ class DotfilesTests(unittest.TestCase):
                 self.assertEqual(list(self.home.iterdir()), [conflict])
                 self.assertEqual(conflict.read_text(), "existing config\n")
 
-    def test_ideavim_links_only_its_config(self) -> None:
+    def test_zed_links_only_settings(self) -> None:
         command = ["stow", "--no-folding", f"--dir={ROOT}", f"--target={self.home}"]
         env = {**os.environ, "HOME": str(self.home)}
-        subprocess.run([*command, "ideavim"], cwd=self.home, env=env, check=True)
-        self.assert_package_links("ideavim")
-        self.assertEqual(list(self.home.iterdir()), [self.home / ".ideavimrc"])
-        subprocess.run(
-            [*command, "--delete", "ideavim"], cwd=self.home, env=env, check=True
+        config = self.home / ".config/zed"
+        prompts = config / "prompts"
+        prompts.mkdir(parents=True)
+        keymap = config / "keymap.json"
+        keymap.write_text("[]\n")
+
+        subprocess.run([*command, "zed"], cwd=self.home, env=env, check=True)
+        self.assert_package_links("zed")
+        self.assertCountEqual(
+            list(config.iterdir()),
+            [config / "settings.json", keymap, prompts],
         )
-        self.assert_no_links()
+        subprocess.run(
+            [*command, "--delete", "zed"], cwd=self.home, env=env, check=True
+        )
+        self.assertCountEqual(list(config.iterdir()), [keymap, prompts])
+        self.assertEqual(keymap.read_text(), "[]\n")
 
     def test_zsh_keybindings(self) -> None:
         for script in (ZSH_CONFIG, ZSH_FIXTURE):
